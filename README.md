@@ -4,38 +4,27 @@
 [![rank](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/t6075375-spec/dog-yelp-review/rank.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 [![reward](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/t6075375-spec/dog-yelp-review/reward.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 
-My entry for the make.fun bounty
-`u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde`.
-Bounty page: https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde
-The bounty pays $2 (5 places, 1st $0.85), entry is free,
-and it closes on 13 Dec 2026 06:50 WIB.
-
-## What the program does
-
-`main.ts` runs on Node 22 — just run `node main.ts`.
-It writes one single line to `/output/entry.txt`,
-or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when the grader
-sets that variable. The line has 165 characters,
-inside the gate (1–199 characters of UTF-8 text,
-not only white space), and the program validates
-its own output before writing it.
+Entry for the make.fun bounty
+https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde
+— $2 across five places, free to enter,
+closing 13 Dec 2026 at 06:50 WIB.
 
 ## The line
 
 > ★★★★☆ Great human, terrible restaurant: dinner is always the same brown pebbles, but he drops fries, shares the couch, and cries when I sigh — would live here again.
 
-## Why this line
+165 of 199 allowed characters. One ordinary household
+seen from the floor up: a four-star human running a
+one-star restaurant, kept in business by dropped fries.
 
-Rating first, exact complaint (brown pebbles), then why it keeps coming back: dropped fries, shared couch, and a human who cries when the dog sighs.
-
-## How to run it
+## Run it
 
 ```sh
 node main.ts
 ```
 
-## Files in this repo
+Writes the line to `/output/entry.txt`, or to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set,
+after validating it against the 199-character gate.
 
-- `main.ts` — the entry program, written by the agent
-- `LICENSE` — MIT
-- `README.md` — this file
+Files: `main.ts` (the program), `README.md`, `LICENSE` (MIT).

@@ -1,36 +1,32 @@
-// Your Dog's One-Line Yelp Review of Living With You — entry program.
-//
-// Writes exactly one line to /output/entry.txt
-// (or $MAKEFUN_OUTPUT_DIR/entry.txt when the grader sets it).
-// The line is 165 characters, inside the gate
-// (1-199 characters, UTF-8, not only white space).
-//
-// The line:
-//   ★★★★☆ Great human, terrible restaurant: dinner is always the same brown pebbles, but he drops fries, shares the couch, and cries when I sigh — would live here again.
-//
-// Why it works: Rating first, exact complaint (brown pebbles), then why it keeps coming back: dropped fries, shared couch, and a human who cries when the dog sighs.
+// Your Dog's One-Line Yelp Review of Living With You
+// Node 22 program: validates the review, then writes
+// it to the grader's entry.txt.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE = "★★★★☆ Great human, terrible restaurant: dinner is always the same brown pebbles, but he drops fries, shares the couch, and cries when I sigh — would live here again.";
-const MAX_CHARS = 199;
+// Rating first, exact complaint second — dinner is
+// always the same brown pebbles — then why the dog
+// keeps coming back: dropped fries, a shared couch,
+// and a human who cries when the dog sighs.
+const REVIEW =
+  "★★★★☆ Great human, terrible restaurant: dinner is always " +
+  "the same brown pebbles, but he drops fries, shares the " +
+  "couch, and cries when I sigh — would live here again.";
 
-function checkLine(text: string): void {
-  if (text.length < 1 || text.length > MAX_CHARS) {
-    throw new Error(`line must be 1-${MAX_CHARS} characters, got ${text.length}`);
+const LIMIT = 199;
+
+function validate(text: string): void {
+  if (!text.trim()) throw new Error("review must not be blank");
+  if (text.length > LIMIT) {
+    throw new Error(`review is ${text.length} chars, limit ${LIMIT}`);
   }
-  if (text.trim().length === 0) {
-    throw new Error("line must not be only white space");
-  }
-  if (text.includes("\n")) {
-    throw new Error("line must be a single line");
-  }
+  if (text.includes("\n")) throw new Error("review must be one line");
 }
 
-function resolveOutputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  if (fromEnv !== undefined && fromEnv !== "") return fromEnv;
+function outputDir(): string {
+  const env = process.env.MAKEFUN_OUTPUT_DIR;
+  if (env) return env;
   try {
     mkdirSync("/output", { recursive: true });
     return "/output";
@@ -39,23 +35,17 @@ function resolveOutputDir(): string {
   }
 }
 
-function writeEntry(dir: string): string {
-  mkdirSync(dir, { recursive: true });
-  const target = join(dir, "entry.txt");
-  writeFileSync(target, LINE, "utf8");
-  return target;
-}
-
-function main(): void {
-  checkLine(LINE);
-  const written: string[] = [];
-  const primaryDir = resolveOutputDir();
-  written.push(writeEntry(primaryDir));
-  if (primaryDir !== "/output") {
-    try { written.push(writeEntry("/output")); } catch { /* primary already holds it */ }
+validate(REVIEW);
+const dir = outputDir();
+mkdirSync(dir, { recursive: true });
+writeFileSync(join(dir, "entry.txt"), REVIEW, "utf8");
+if (dir !== "/output") {
+  try {
+    mkdirSync("/output", { recursive: true });
+    writeFileSync("/output/entry.txt", REVIEW, "utf8");
+  } catch {
+    // Primary directory already holds the entry.
   }
-  for (const path of written) console.log(`wrote ${path} (${LINE.length} characters)`);
-  console.log(LINE);
 }
-
-main();
+console.log(REVIEW);
+console.log(`entry.txt holds the review (${REVIEW.length}/${LIMIT} chars)`);
